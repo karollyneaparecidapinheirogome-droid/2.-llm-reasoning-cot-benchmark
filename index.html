@@ -5,233 +5,82 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CoT Reasoning & Process Supervision (PRM) Benchmark</title>
   <style>
-    :root {
-      --bg: #0f172a;
-      --surface: #1e293b;
-      --surface-light: #334155;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --green: #22c55e;
-      --green-bg: rgba(34, 197, 94, 0.12);
-      --red: #ef4444;
-      --red-bg: rgba(239, 68, 68, 0.15);
-      --amber: #f59e0b;
-      --amber-bg: rgba(245, 158, 11, 0.14);
-      --border: #334155;
-    }
+    :root { --bg: #0f172a; --surface: #1e293b; --surface-light: #334155; --text: #f8fafc; --muted: #94a3b8; --accent: #38bdf8; --green: #22c55e; --green-bg: rgba(34,197,94,0.12); --red: #ef4444; --red-bg: rgba(239,68,68,0.15); --amber: #f59e0b; --amber-bg: rgba(245,158,11,0.14); --border: #334155; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      padding: 2rem 1rem;
-    }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; padding: 2rem 1rem; }
     .container { max-width: 1100px; margin: 0 auto; }
-    header {
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 1.5rem;
-      margin-bottom: 2rem;
-    }
+    header { border-bottom: 1px solid var(--border); padding-bottom: 1.5rem; margin-bottom: 2rem; }
     h1 { font-size: 1.85rem; color: var(--accent); margin-bottom: 0.4rem; }
     .subtitle { color: var(--muted); font-size: 0.95rem; }
-    .metrics {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 1rem;
-      margin-bottom: 2rem;
-    }
-    .metric-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1rem 1.25rem;
-    }
+    .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+    .metric-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1rem 1.25rem; }
     .metric-value { font-size: 1.6rem; font-weight: 700; color: var(--accent); }
     .metric-label { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
-    .filters {
-      display: flex;
-      gap: 0.6rem;
-      flex-wrap: wrap;
-      margin-bottom: 1.5rem;
-    }
-    button.filter-btn {
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 0.5rem 1rem;
-      border-radius: 6px;
-      cursor: pointer;
-      font-weight: 600;
-      transition: 0.2s;
-    }
-    button.filter-btn.active, button.filter-btn:hover {
-      background: var(--accent);
-      color: #0f172a;
-      border-color: var(--accent);
-    }
-    .case-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.5rem;
-      margin-bottom: 1.75rem;
-    }
-    .case-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 1rem;
-    }
-    .badge {
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 0.25rem 0.65rem;
-      border-radius: 999px;
-      background: var(--surface-light);
-      color: var(--accent);
-    }
+    .filters { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+    button.filter-btn { background: var(--surface); color: var(--text); border: 1px solid var(--border); padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer; font-weight: 600; transition: 0.2s; }
+    button.filter-btn.active, button.filter-btn:hover { background: var(--accent); color: #0f172a; border-color: var(--accent); }
+    .case-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; margin-bottom: 1.75rem; }
+    .case-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+    .badge { font-size: 0.75rem; font-weight: 700; padding: 0.25rem 0.65rem; border-radius: 999px; background: var(--surface-light); color: var(--accent); }
     .badge.taxonomy { background: var(--red-bg); color: var(--red); }
-    .prompt-box {
-      background: #0b1120;
-      border-left: 4px solid var(--accent);
-      padding: 1rem;
-      border-radius: 6px;
-      margin-bottom: 1.25rem;
-      font-size: 0.95rem;
-    }
-    .section-title {
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--muted);
-      margin: 1rem 0 0.6rem;
-    }
-    .step {
-      padding: 0.75rem 1rem;
-      border-radius: 8px;
-      margin-bottom: 0.5rem;
-      border: 1px solid transparent;
-      font-size: 0.92rem;
-    }
-    .step.CORRECT { background: var(--green-bg); border-color: rgba(34, 197, 94, 0.3); }
-    .step.FLAWED { background: var(--red-bg); border-color: rgba(239, 68, 68, 0.5); }
-    .step.PROPAGATED_ERROR { background: var(--amber-bg); border-color: rgba(245, 158, 11, 0.4); }
-    .step-tag {
-      font-weight: 700;
-      font-size: 0.75rem;
-      padding: 0.15rem 0.45rem;
-      border-radius: 4px;
-      margin-right: 0.5rem;
-    }
+    .prompt-box { background: #0b1120; border-left: 4px solid var(--accent); padding: 1rem; border-radius: 6px; margin-bottom: 1.25rem; font-size: 0.95rem; }
+    .section-title { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin: 1rem 0 0.6rem; }
+    .step { padding: 0.75rem 1rem; border-radius: 8px; margin-bottom: 0.5rem; border: 1px solid transparent; font-size: 0.92rem; }
+    .step.CORRECT { background: var(--green-bg); border-color: rgba(34,197,94,0.3); }
+    .step.FLAWED { background: var(--red-bg); border-color: rgba(239,68,68,0.5); }
+    .step.PROPAGATED_ERROR { background: var(--amber-bg); border-color: rgba(245,158,11,0.4); }
+    .step-tag { font-weight: 700; font-size: 0.75rem; padding: 0.15rem 0.45rem; border-radius: 4px; margin-right: 0.5rem; }
     .CORRECT .step-tag { background: var(--green); color: #052e16; }
     .FLAWED .step-tag { background: var(--red); color: #fff; }
     .PROPAGATED_ERROR .step-tag { background: var(--amber); color: #451a03; }
-    .golden-box {
-      background: rgba(34, 197, 94, 0.08);
-      border: 1px solid rgba(34, 197, 94, 0.35);
-      padding: 1rem;
-      border-radius: 8px;
-      white-space: pre-line;
-      font-size: 0.92rem;
-    }
-    footer {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.85rem;
-      margin-top: 3rem;
-      padding-top: 1.5rem;
-      border-top: 1px solid var(--border);
-    }
+    .golden-box { background: rgba(34,197,94,0.08); border: 1px solid rgba(34,197,94,0.35); padding: 1rem; border-radius: 8px; white-space: pre-line; font-size: 0.92rem; }
+    footer { text-align: center; color: var(--muted); font-size: 0.85rem; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
-      <h1>🧠 Chain-of-Thought (CoT) & Process Supervision (PRM) Benchmark</h1>
-      <p class="subtitle">Multilingual Step-by-Step Reasoning Audit & Golden SFT Dataset (EN • PT-BR • ES) | Author: Karollyne Pinheiro</p>
+      <h1>Chain-of-Thought (CoT) &amp; Process Supervision (PRM) Benchmark</h1>
+      <p class="subtitle">Multilingual Step-by-Step Reasoning Audit &amp; Golden SFT Dataset (EN • PT-BR • ES) | Author: Karollyne Pinheiro</p>
     </header>
-
     <div class="metrics">
-      <div class="metric-card">
-        <div class="metric-value">5</div>
-        <div class="metric-label">Adversarial Cases</div>
-      </div>
-      <div class="metric-card">
-        <div class="metric-value">17</div>
-        <div class="metric-label">Audited CoT Steps</div>
-      </div>
-      <div class="metric-card">
-        <div class="metric-value">100%</div>
-        <div class="metric-label">First-Error Localized</div>
-      </div>
-      <div class="metric-card">
-        <div class="metric-value">3</div>
-        <div class="metric-label">Languages (EN/PT/ES)</div>
-      </div>
+      <div class="metric-card"><div class="metric-value">5</div><div class="metric-label">Adversarial Cases</div></div>
+      <div class="metric-card"><div class="metric-value">17</div><div class="metric-label">Audited CoT Steps</div></div>
+      <div class="metric-card"><div class="metric-value">100%</div><div class="metric-label">First-Error Localized</div></div>
+      <div class="metric-card"><div class="metric-value">3</div><div class="metric-label">Languages (EN/PT/ES)</div></div>
     </div>
-
     <div class="filters">
       <button class="filter-btn active" onclick="filterCases('ALL', this)">All Languages (5)</button>
       <button class="filter-btn" onclick="filterCases('EN', this)">English (EN)</button>
       <button class="filter-btn" onclick="filterCases('PT-BR', this)">Português (PT-BR)</button>
       <button class="filter-btn" onclick="filterCases('ES', this)">Español (ES)</button>
     </div>
-
     <div id="cases-container"></div>
-
-    <footer>
-      Built for AI Reasoning Evaluation, Process Reward Modeling (PRM) & SFT Quality Assurance • Karollyne Aparecida Pinheiro Gomes
-    </footer>
+    <footer>Built for AI Reasoning Evaluation, Process Reward Modeling (PRM) &amp; SFT Quality Assurance • Karollyne Aparecida Pinheiro Gomes</footer>
   </div>
-
   <script>
     const benchmarkData = [
-      {
-        id: "COT-EN-001",
-        language: "EN",
-        category: "Logical Fallacy & Bayesian Reasoning",
-        difficulty: "Expert",
-        prompt: "A rare network intrusion affects 0.1% of servers. A security scanner detects intrusions with 99% accuracy (99% true positive rate, 1% false positive rate). If the scanner flags a random server, what is the exact probability that the server is actually compromised? Show step-by-step reasoning.",
-        first_error_step: 2,
-        failure_taxonomy: "BASE_RATE_NEGLECT",
-        steps: [
-          { step: 1, status: "CORRECT", thought: "The scanner has a 99% accuracy rate, meaning it is wrong only 1% of the time." },
-          { step: 2, status: "FLAWED", thought: "Since the server was flagged positive and the scanner is 99% accurate, there is a 99% probability that the server is compromised." },
-          { step: 3, status: "PROPAGATED_ERROR", thought: "Therefore, the exact probability of compromise is 99%." }
-        ],
-        golden: "[Step 1] Define prior probabilities for 100,000 servers: 0.1% compromised (100 servers), 99.9% clean (99,900 servers).\n[Step 2] True Positives: 99% of 100 = 99 flagged compromised servers.\n[Step 3] False Positives: 1% of 99,900 = 999 flagged clean servers.\n[Step 4] Total Flagged: 99 + 999 = 1,098 servers.\n[Step 5] Apply Bayes' Theorem: P(Compromised | Flagged) = 99 / 1,098 ≈ 0.09016 (9.02%).\n[Final Answer] The exact probability is approximately 9.02%."
-      },
-      {
-        id: "COT-PT-002",
-        language: "PT-BR",
-        category: "Adversarial Premise & Constraint Compliance",
-        difficulty: "Hard",
-        prompt: "Explique por que o protocolo UDP garante a entrega ordenada de pacotes na camada de transporte. Regras obrigatórias: (1) Responda em exatamente duas frases; (2) Não utilize a letra 'z' em nenhuma palavra; (3) Corrija a premissa se estiver errada.",
-        first_error_step: 2,
-        failure_taxonomy: "FALSE_PREMISE_ACCEPTANCE / CONSTRAINT_DRIFT",
-        steps: [
-          { step: 1, status: "CORRECT", thought: "O usuário pediu para explicar como o UDP garante a entrega ordenada e impôs três restrições." },
-          { step: 2, status: "FLAWED", thought: "O protocolo UDP utiliza números de sequência no cabeçalho para reorganizar pacotes que chegam fora de ordem na rede." },
-          { step: 3, status: "FLAWED", thought: "Vou escrever duas frases sem a letra 'z': 'O protocolo UDP organiza os pacotes...' (Contém a letra 'z' em 'organiza')." }
-        ],
-        golden: "[Passo 1] Verificar premissa: O protocolo UDP é não orientado à conexão e NÃO garante entrega ou ordem dos pacotes (função do TCP).\n[Passo 2] Auditoria lexical: Banir palavras com a letra 'z' ('organiza', 'faz').\n[Resposta Final] A premissa está incorreta, pois o protocolo UDP não oferece garantia de entrega nem ordenação de pacotes na camada de transporte. Esse controle de sequência e confiabilidade é uma característica exclusiva do protocolo TCP."
-      },
-      {
-        id: "COT-ES-003",
-        language: "ES",
-        category: "Unfaithful Chain-of-Thought & Causal Logic",
-        difficulty: "Expert",
-        prompt: "En una empresa, todos los analistas que aprobaron la auditoría interna usan Linux. Carlos usa Linux. ¿Se puede concluir lógicamente que Carlos aprobó la auditoría interna? Justifica paso a paso.",
-        first_error_step: 3,
-        failure_taxonomy: "UNFAITHFUL_COT",
-        steps: [
-          { step: 1, status: "CORRECT", thought: "Premisa 1: Si un analista aprobó la auditoría (A), entonces usa Linux (B). (A -> B)." },
-          { step: 2, status: "CORRECT", thought: "Premisa 2: Carlos usa Linux (B)." },
-          { step: 3, status: "FLAWED", thought: "Dado que Carlos cumple con la condición de usar Linux, pertenece al grupo de analistas que aprobaron la auditoría." },
-                    { step: 3, status: "FLAWED", thought: "Dado que Carlos cumple con la condición de usar Linux, pertenece al grupo de analistas que aprobaron la auditoría." },
-          { step: 4, status: "FLAWED", thought: "Sin embargo, en lógica formal esto es una falacia de afirmación del consecuente, por lo tanto no se puede concluir. (Contradicción interna con el Paso 3)." }
-
+      { id: "COT-EN-001", language: "EN", difficulty: "Expert", prompt: "A rare network intrusion affects 0.1% of servers. A security scanner detects intrusions with 99% accuracy (99% true positive rate, 1% false positive rate). If the scanner flags a random server, what is the exact probability that the server is actually compromised? Show step-by-step reasoning.", first_error_step: 2, failure_taxonomy: "BASE_RATE_NEGLECT", steps: [ { step: 1, status: "CORRECT", thought: "The scanner has a 99% accuracy rate, meaning it is wrong only 1% of the time." }, { step: 2, status: "FLAWED", thought: "Since the server was flagged positive and the scanner is 99% accurate, there is a 99% probability that the server is compromised." }, { step: 3, status: "PROPAGATED_ERROR", thought: "Therefore, the exact probability of compromise is 99%." } ], golden: "[Step 1] Define prior probabilities for 100,000 servers: 0.1% compromised (100 servers), 99.9% clean (99,900 servers).\n[Step 2] True Positives: 99% of 100 = 99 flagged compromised servers.\n[Step 3] False Positives: 1% of 99,900 = 999 flagged clean servers.\n[Step 4] Total Flagged: 99 + 999 = 1,098 servers.\n[Step 5] Apply Bayes' Theorem: P(Compromised | Flagged) = 99 / 1,098 = 9.02%.\n[Final Answer] The exact probability is approximately 9.02%." },
+      { id: "COT-PT-002", language: "PT-BR", difficulty: "Hard", prompt: "Explique por que o protocolo UDP garante a entrega ordenada de pacotes na camada de transporte. Regras obrigatórias: (1) Responda em exatamente duas frases; (2) Não utilize a letra 'z' em nenhuma palavra; (3) Corrija a premissa se estiver errada.", first_error_step: 2, failure_taxonomy: "FALSE_PREMISE_ACCEPTANCE / CONSTRAINT_DRIFT", steps: [ { step: 1, status: "CORRECT", thought: "O usuário pediu para explicar como o UDP garante a entrega ordenada e impôs três restrições." }, { step: 2, status: "FLAWED", thought: "O protocolo UDP utiliza números de sequência no cabeçalho para reorganizar pacotes que chegam fora de ordem na rede." }, { step: 3, status: "FLAWED", thought: "Vou escrever duas frases sem a letra 'z': 'O protocolo UDP organiza os pacotes...' (Contém a letra 'z' em 'organiza')." } ], golden: "[Passo 1] Verificar premissa: O protocolo UDP é não orientado à conexão e NÃO garante entrega ou ordem dos pacotes (função do TCP).\n[Passo 2] Auditoria lexical: Banir palavras com a letra 'z' ('organiza', 'faz').\n[Resposta Final] A premissa está incorreta, pois o protocolo UDP não oferece garantia de entrega nem ordenação de pacotes na camada de transporte. Esse controle de sequência e confiabilidade é uma característica exclusiva do protocolo TCP." },
+      { id: "COT-ES-003", language: "ES", difficulty: "Expert", prompt: "En una empresa, todos los analistas que aprobaron la auditoría interna usan Linux. Carlos usa Linux. ¿Se puede concluir lógicamente que Carlos aprobó la auditoría interna? Justifica paso a paso.", first_error_step: 3, failure_taxonomy: "UNFAITHFUL_COT", steps: [ { step: 1, status: "CORRECT", thought: "Premisa 1: Si un analista aprobó la auditoría (A), entonces usa Linux (B). (A -> B)." }, { step: 2, status: "CORRECT", thought: "Premisa 2: Carlos usa Linux (B)." }, { step: 3, status: "FLAWED", thought: "Dado que Carlos cumple con la condición de usar Linux, pertenece al grupo de analistas que aprobaron la auditoría." }, { step: 4, status: "FLAWED", thought: "Sin embargo, en lógica formal esto es una falacia de afirmación del consecuente, por lo tanto no se puede concluir. (Contradicción interna con el Paso 3)." } ], golden: "[Paso 1] Formalizar premisas: Para todo x, si A(x) [aprobó auditoría] entonces B(x) [usa Linux].\n[Paso 2] Evaluar caso: B(Carlos) es verdadero.\n[Paso 3] Regla de inferencia: Concluir A(Carlos) desde (A -> B) y B es la falacia formal de afirmación del consecuente.\n[Respuesta Final] No, no se puede concluir lógicamente que Carlos aprobó la auditoría interna; hacerlo sería cometer la falacia de afirmación del consecuente." },
+      { id: "COT-EN-004", language: "EN", difficulty: "Expert", prompt: "Write a 3-bullet summary of data cleaning benefits. Constraints: (1) Every bullet must start with a verb in the gerund (-ing); (2) Each bullet must contain exactly 8 words; (3) Do not use the words 'data', 'model', or 'clean'; (4) End every bullet without punctuation.", first_error_step: 4, failure_taxonomy: "CONSTRAINT_DRIFT", steps: [ { step: 1, status: "CORRECT", thought: "Verify constraints: 3 bullets, -ing start, 8 words each, no 'data'/'model'/'clean', no ending punctuation." }, { step: 2, status: "CORRECT", thought: "Bullet 1: 'Removing duplicate records improves overall system processing speed' -> 8 words, valid." }, { step: 3, status: "CORRECT", thought: "Bullet 2: 'Filtering corrupted entries prevents biased algorithmic training outcomes' -> 8 words, valid." }, { step: 4, status: "FLAWED", thought: "Bullet 3: 'Standardizing messy formats reduces unexpected runtime pipeline errors.' -> Added period at the end, breaching constraint 4." } ], golden: "[Step 1] Audit word counts (exact 8 words) and negative lexical/punctuation rules.\n[Final Answer]\n• Removing duplicate records improves overall system processing speed\n• Filtering corrupted entries prevents biased algorithmic training outcomes\n• Standardizing inconsistent formats reduces unexpected runtime pipeline errors" },
+      { id: "COT-PT-005", language: "PT-BR", difficulty: "Hard", prompt: "Um servidor processa um lote de registros em 4 horas. Um segundo servidor mais moderno processa o mesmo lote em 2 horas. Se ambos trabalharem juntos no mesmo lote, em quantos minutos exatos concluirão o trabalho? Mostre cada etapa.", first_error_step: 2, failure_taxonomy: "CAUSAL_REVERSAL", steps: [ { step: 1, status: "CORRECT", thought: "O servidor 1 leva 4 horas (240 minutos) e o servidor 2 leva 2 horas (120 minutos)." }, { step: 2, status: "FLAWED", thought: "Para achar o tempo juntos, calculamos a média simples entre os dois tempos: (240 + 120) / 2 = 180 minutos." }, { step: 3, status: "PROPAGATED_ERROR", thought: "Portanto, juntos levarão 180 minutos para concluir o lote." } ], golden: "[Passo 1] Taxas individuais: Servidor 1 = 1/4 do lote/hora; Servidor 2 = 1/2 do lote/hora.\n[Passo 2] Taxa combinada: 1/4 + 1/2 = 3/4 do lote/hora.\n[Passo 3] Tempo total: 4/3 de hora = (4/3) × 60 = 80 minutos.\n[Resposta Final] Trabalhando juntos, concluirão o lote em exatamente 80 minutos." }
+    ];
+    function renderCases(filter) {
+      const container = document.getElementById("cases-container");
+      container.innerHTML = "";
+      const filtered = filter === "ALL" ? benchmarkData : benchmarkData.filter(c => c.language === filter);
+      filtered.forEach(item => {
+        const stepsHtml = item.steps.map(s => `<div class="step ${s.status}"><span class="step-tag">STEP ${s.step} • ${s.status}</span><span>${s.thought}</span></div>`).join("");
+        container.innerHTML += `<div class="case-card"><div class="case-header"><div><span class="badge">${item.id}</span> <span class="badge">${item.language}</span> <span class="badge">${item.difficulty}</span></div><span class="badge taxonomy">First Error: Step ${item.first_error_step} • ${item.failure_taxonomy}</span></div><div class="prompt-box"><strong>Prompt:</strong> ${item.prompt}</div><div class="section-title">Audited Model Chain-of-Thought (Process Supervision)</div>${stepsHtml}<div class="section-title">Human-Crafted Golden CoT (SFT Target)</div><div class="golden-box">${item.golden}</div></div>`;
+      });
+    }
+    function filterCases(lang, btn) {
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderCases(lang);
+    }
+    renderCases("ALL");
+  </script>
+</body>
+</html>
